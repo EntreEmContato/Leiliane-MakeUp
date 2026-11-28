@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MAKEUP by Leiliane Teixeira</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      color: white;
+      background: linear-gradient(
+        145deg,
+        #e84b91 0%,
+        #a51c59 35%,
+        #350d24 70%,
+        #080608 100%
+      );
+      background-attachment: fixed;
+    }
+
+    #container {
+      width: 100%;
+      max-width: 580px;
+      margin: auto;
+      padding: 0 22px;
+      animation: entrada 1s ease both;
+    }
+
+    @keyframes entrada {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* BANNER */
+
+    #banner {
+      width: 100%;
+      height: 230px;
+      overflow: visible;
+      position: relative;
+      isolation: isolate;
+      border-radius: 0 0 22px 22px;
+      border: 2px solid transparent;
+      box-shadow:
+        0 0 10px #ff65ad,
+        0 0 22px rgba(255, 105, 180, 0.65);
+      animation: brilhoBanner 3s ease-in-out infinite alternate;
+    }
+
+    #banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    #banner::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 0 0 25px 25px;
+      border: 2px solid rgba(255, 160, 210, 0.8);
+      pointer-events: none;
+      animation: pulsar 2.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes brilhoBanner {
+      from {
+        box-shadow:
+          0 0 8px #ff65ad,
+          0 0 15px rgba(255, 105, 180, 0.4);
+      }
+      to {
+        box-shadow:
+          0 0 16px #ff8fc5,
+          0 0 35px rgba(255, 105, 180, 0.8);
+      }
+    }
+
+    @keyframes pulsar {
+      0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.008);
+      }
+    }
+
+    /* MENU */
+
+    #main-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      list-style: none;
+      padding: 35px 0 25px;
+    }
+
+    #main-menu a,
+    #main-menu button {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 13px;
+      color: white;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #main-menu a::before,
+    #main-menu button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.16),
+        transparent
+      );
+      transition: left 0.7s ease;
+    }
+
+    #main-menu a:hover::before,
+    #main-menu button:hover::before {
+      left: 130%;
+    }
+
+    #main-menu a:hover,
+    #main-menu button:hover {
+      background: rgba(239,100,164,0.30);
+      border-color: #ffb4d6;
+      transform: translateY(-3px);
+      box-shadow: 0 0 14px rgba(255, 143, 197, 0.25);
+    }
+
+    #main-menu ion-icon {
+      font-size: 23px;
+      color: #ffafd1;
+    }
+
+    /* REDES SOCIAIS */
+
+    #social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px 0 25px;
+    }
+
+    #social-links a {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 22px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      animation: none;
+    }
+
+    #social-links a:hover {
+      background: #d94388;
+      transform: scale(1.08);
+      box-shadow: 0 0 14px rgba(255, 143, 197, 0.55);
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      text-align: center;
+      padding: 10px 0 25px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #f7c4dc;
+    }
+
+    footer a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    footer a:hover {
+      color: #ffafd1;
+      text-decoration: underline;
+      text-shadow: 0 0 9px #ffafd1;
+    }
+
+    /* JANELA DE ATENDIMENTO */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 0, 7, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.aberto {
+      display: flex;
+      animation: aparecer 0.25s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-conteudo {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #601a3d, #210c1a);
+      border: 1px solid rgba(255, 175, 209, 0.5);
+      box-shadow:
+        0 0 20px rgba(255, 101, 173, 0.25),
+        0 0 45px rgba(255, 101, 173, 0.12);
+      animation: subir 0.3s ease;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(15px) scale(0.97);
+      }
+      to {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .fechar {
+      position: absolute;
+      top: 13px;
+      right: 15px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,0.12);
+      font-size: 21px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .fechar:hover {
+      background: #d94388;
+      transform: rotate(90deg);
+    }
+
+    .modal-icone {
+      font-size: 43px;
+      color: #ffafd1;
+      margin-bottom: 13px;
+    }
+
+    .modal-conteudo h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .modal-descricao {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #f9d9e8;
+      margin-bottom: 23px;
+    }
+
+    .modal-opcoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-opcoes a {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: 0.25s ease;
+    }
+
+    .modal-opcoes a:hover {
+      background: rgba(239,100,164,0.3);
+      border-color: #ffafd1;
+      transform: translateY(-2px);
+    }
+
+    .modal-opcoes ion-icon {
+      font-size: 21px;
+      color: #ffafd1;
+    }
+
+    .modal-observacao {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #f7c4dc;
+      line-height: 1.7;
+    }
+
+    /* CELULAR */
+
+    @media (max-width: 500px) {
+      #banner {
+        height: 200px;
+      }
+
+      .modal-conteudo {
+        padding: 30px 19px;
+      }
+
+      .modal-conteudo h2 {
+        font-size: 20px;
+      }
+    }
+
+    /* ACESSIBILIDADE */
+
+    @media (prefers-reduced-motion: reduce) {
+      #container,
+      #banner,
+      #banner::before {
+        animation: none;
+      }
+
+      #main-menu a::before,
+      #main-menu button::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+
+    <!-- BANNER -->
+
+    <div id="banner">
+      <img src="./assets/LEILA.jpeg" alt="Banner Leiliane">
+    </div>
+
+    <!-- MENU -->
+
+    <ul id="main-menu">
+
+      <li>
+        <a
+          href="https://api.whatsapp.com/send?phone=5588994569525"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="logo-whatsapp"></ion-icon>
+          Entre em contato pelo WhatsApp
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="https://www.instagram.com/_makeupleiliane?lqvp=MTEyZzNwOHE5c3ViYg%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="logo-instagram"></ion-icon>
+          Acompanhe meu Instagram
+        </a>
+      </li>
+
+      <li>
+        <button type="button" id="abrir-modal">
+          <ion-icon name="home-outline"></ion-icon>
+          Atendimento em domicílio
+        </button>
+      </li>
+
+    </ul>
+
+    <!-- REDES SOCIAIS -->
+
+    <div id="social-links">
+
+      <a
+        href="https://api.whatsapp.com/send?phone=5588994569525"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+      >
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </a>
+
+      <a
+        href="https://www.instagram.com/_makeupleiliane?lqvp=MTEyZzNwOHE5c3ViYg%3D%3D"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <ion-icon name="logo-instagram"></ion-icon>
+      </a>
+
+    </div>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+      Feito com carinho por
+
+      <a
+        href="https://www.instagram.com/gustavot_orres/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @Gustavot_orres
+      </a>
+
+      e
+
+      <a
+        href="https://www.instagram.com/vitriine_diigital/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @Vitriine_diigital
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- JANELA DE ATENDIMENTO -->
+
+  <div
+    class="modal"
+    id="modal-atendimento"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal"
+  >
+
+    <div class="modal-conteudo">
+
+      <button
+        class="fechar"
+        id="fechar-modal"
+        type="button"
+        aria-label="Fechar"
+      >
+        &times;
+      </button>
+
+      <div class="modal-icone">
+        <ion-icon name="home-outline"></ion-icon>
+      </div>
+
+      <h2 id="titulo-modal">Onde posso te atender?</h2>
+
+      <p class="modal-descricao">
+        Para sua comodidade, Leiliane oferece atendimento de maquiagem
+        tanto em sua própria residência quanto na casa da cliente.
+
+        <br><br>
+
+        Você escolhe o local que for mais confortável para você!
+        Entre em contato para combinar os detalhes e consultar
+        a disponibilidade de horários.
+      </p>
+
+      <div class="modal-opcoes">
+
+        <a
+          href="https://api.whatsapp.com/send?phone=5588994569525&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20maquiagem%20na%20sua%20resid%C3%AAncia."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="home-outline"></ion-icon>
+          Atendimento na casa da Leiliane
+        </a>
+
+        <a
+          href="https://api.whatsapp.com/send?phone=5588994569525&text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20maquiagem%20na%20minha%20resid%C3%AAncia."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="location-outline"></ion-icon>
+          Atendimento na minha casa
+        </a>
+
+      </div>
+
+      <p class="modal-observacao">
+        Escolha a opção desejada e converse diretamente com Leiliane pelo WhatsApp.
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal-atendimento");
+    const abrir = document.getElementById("abrir-modal");
+    const fechar = document.getElementById("fechar-modal");
+
+    function abrirModal() {
+      modal.classList.add("aberto");
+      fechar.focus();
+    }
+
+    function fecharModal() {
+      modal.classList.remove("aberto");
+      abrir.focus();
+    }
+
+    abrir.addEventListener("click", abrirModal);
+    fechar.addEventListener("click", fecharModal);
+
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        fecharModal();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && modal.classList.contains("aberto")) {
+        fecharModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
