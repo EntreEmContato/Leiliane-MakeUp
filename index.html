@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,14 +6,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <meta name="theme-color" content="#350d24">
+  <meta name="description" content="Conheça o trabalho de Leiliane Teixeira, maquiadora. Entre em contato e agende sua maquiagem.">
+
   <title>MAKEUP by Leiliane Teixeira</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
   <style>
     * {
@@ -21,18 +26,49 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --rosa: #ffafd1;
+      --rosa-claro: #ffd6e8;
+      --rosa-forte: #e84b91;
+      --vinho: #350d24;
+      --branco: #fff;
+    }
+
     body {
       min-height: 100vh;
-      font-family: "Inter", sans-serif;
-      color: white;
-      background: linear-gradient(
-        145deg,
-        #e84b91 0%,
-        #a51c59 35%,
-        #350d24 70%,
-        #080608 100%
-      );
+      font-family: "DM Sans", sans-serif;
+      color: var(--branco);
+
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(255, 105, 180, 0.38),
+          transparent 55%
+        ),
+        linear-gradient(
+          160deg,
+          #f45b9d 0%,
+          #d93682 22%,
+          #9e205d 45%,
+          #50112f 70%,
+          #190a13 88%,
+          #000000 100%
+        );
+
       background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.15;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.5) 0.6px, transparent 0.6px);
+      background-size: 22px 22px;
+      z-index: -1;
     }
 
     #container {
@@ -40,13 +76,13 @@
       max-width: 580px;
       margin: auto;
       padding: 0 22px;
-      animation: entrada 1s ease both;
+      animation: entrada 0.9s ease both;
     }
 
     @keyframes entrada {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(18px);
       }
       to {
         opacity: 1;
@@ -58,24 +94,23 @@
 
     #banner {
       width: 100%;
-      height: 230px;
-      overflow: visible;
+      height: 245px;
       position: relative;
       isolation: isolate;
-      border-radius: 0 0 22px 22px;
-      border: 2px solid transparent;
+      border-radius: 0 0 24px 24px;
+      border: 1px solid rgba(255, 175, 209, 0.65);
       box-shadow:
-        0 0 10px #ff65ad,
-        0 0 22px rgba(255, 105, 180, 0.65);
+        0 0 12px rgba(255, 101, 173, 0.65),
+        0 0 30px rgba(255, 101, 173, 0.30);
       animation: brilhoBanner 3s ease-in-out infinite alternate;
     }
 
     #banner img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
-      border-radius: 0 0 20px 20px;
+      object-fit: cover;
+      border-radius: 0 0 23px 23px;
       position: relative;
       z-index: 1;
     }
@@ -84,29 +119,29 @@
       content: "";
       position: absolute;
       inset: -5px;
-      border-radius: 0 0 25px 25px;
-      border: 2px solid rgba(255, 160, 210, 0.8);
+      border-radius: 0 0 28px 28px;
+      border: 1px solid rgba(255, 175, 209, 0.8);
       pointer-events: none;
-      animation: pulsar 2.5s ease-in-out infinite;
       z-index: 2;
+      animation: pulsar 2.5s ease-in-out infinite;
     }
 
     @keyframes brilhoBanner {
       from {
         box-shadow:
-          0 0 8px #ff65ad,
-          0 0 15px rgba(255, 105, 180, 0.4);
+          0 0 8px rgba(255, 101, 173, 0.45),
+          0 0 18px rgba(255, 101, 173, 0.20);
       }
       to {
         box-shadow:
-          0 0 16px #ff8fc5,
-          0 0 35px rgba(255, 105, 180, 0.8);
+          0 0 18px rgba(255, 143, 197, 0.85),
+          0 0 38px rgba(255, 101, 173, 0.45);
       }
     }
 
     @keyframes pulsar {
       0%, 100% {
-        opacity: 0.4;
+        opacity: 0.45;
         transform: scale(1);
       }
       50% {
@@ -115,39 +150,84 @@
       }
     }
 
+    /* APRESENTAÇÃO */
+
+    .apresentacao {
+      text-align: center;
+      padding: 32px 8px 8px;
+    }
+
+    .apresentacao .subtitulo {
+      color: var(--rosa);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .apresentacao h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 9px;
+    }
+
+    .apresentacao p {
+      color: #f4cbdc;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .detalhe {
+      width: 45px;
+      height: 1px;
+      margin: 19px auto 0;
+      background: linear-gradient(90deg, transparent, var(--rosa), transparent);
+    }
+
     /* MENU */
 
     #main-menu {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
       list-style: none;
-      padding: 35px 0 25px;
+      padding: 25px 0 22px;
     }
 
     #main-menu a,
     #main-menu button {
       width: 100%;
-      min-height: 58px;
+      min-height: 59px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       padding: 15px 20px;
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 13px;
+      position: relative;
+      overflow: hidden;
+
+      background: rgba(255, 255, 255, 0.085);
+      border: 1px solid rgba(255, 205, 228, 0.32);
+      border-radius: 14px;
+
       color: white;
       text-decoration: none;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: 0.25s ease;
-      position: relative;
-      overflow: hidden;
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
     }
 
     #main-menu a::before,
@@ -155,13 +235,13 @@
       content: "";
       position: absolute;
       top: 0;
-      left: -100%;
-      width: 60%;
+      left: -120%;
+      width: 65%;
       height: 100%;
       background: linear-gradient(
         110deg,
         transparent,
-        rgba(255,255,255,0.16),
+        rgba(255,255,255,0.18),
         transparent
       );
       transition: left 0.7s ease;
@@ -174,15 +254,16 @@
 
     #main-menu a:hover,
     #main-menu button:hover {
-      background: rgba(239,100,164,0.30);
-      border-color: #ffb4d6;
+      background: rgba(232, 75, 145, 0.22);
+      border-color: var(--rosa);
       transform: translateY(-3px);
-      box-shadow: 0 0 14px rgba(255, 143, 197, 0.25);
+      box-shadow: 0 7px 22px rgba(255, 105, 180, 0.15);
     }
 
     #main-menu ion-icon {
-      font-size: 23px;
-      color: #ffafd1;
+      font-size: 22px;
+      color: var(--rosa);
+      flex-shrink: 0;
     }
 
     /* REDES SOCIAIS */
@@ -190,65 +271,69 @@
     #social-links {
       display: flex;
       justify-content: center;
-      gap: 15px;
-      padding: 15px 0 25px;
+      gap: 16px;
+      padding: 13px 0 27px;
     }
 
     #social-links a {
-      width: 45px;
-      height: 45px;
+      width: 46px;
+      height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.3);
+
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255, 205, 228, 0.35);
+
       color: white;
-      font-size: 22px;
+      font-size: 21px;
       text-decoration: none;
-      transition: 0.2s ease;
-      animation: none;
+
+      transition: 0.25s ease;
     }
 
     #social-links a:hover {
-      background: #d94388;
-      transform: scale(1.08);
-      box-shadow: 0 0 14px rgba(255, 143, 197, 0.55);
+      background: rgba(232, 75, 145, 0.4);
+      border-color: var(--rosa);
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 0 18px rgba(255, 143, 197, 0.35);
     }
 
     /* RODAPÉ */
 
     footer {
       text-align: center;
-      padding: 10px 0 25px;
-      font-size: 12px;
+      padding: 10px 0 28px;
+      font-size: 11px;
       line-height: 1.8;
-      color: #f7c4dc;
+      color: #e9b9d0;
     }
 
     footer a {
       color: white;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       transition: 0.2s ease;
     }
 
     footer a:hover {
-      color: #ffafd1;
-      text-decoration: underline;
-      text-shadow: 0 0 9px #ffafd1;
+      color: var(--rosa);
+      text-shadow: 0 0 10px var(--rosa);
     }
 
-    /* JANELA DE ATENDIMENTO */
+    /* MODAL */
 
     .modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(10, 0, 7, 0.75);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+
+      background: rgba(8, 0, 6, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+
       justify-content: center;
       align-items: center;
       padding: 20px;
@@ -267,21 +352,29 @@
     .modal-conteudo {
       width: 100%;
       max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
       position: relative;
       text-align: center;
-      padding: 32px 24px;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #601a3d, #210c1a);
+      padding: 35px 25px;
+
+      border-radius: 23px;
+      background:
+        radial-gradient(circle at top, rgba(232,75,145,0.18), transparent 55%),
+        linear-gradient(145deg, #541630, #210b19);
+
       border: 1px solid rgba(255, 175, 209, 0.5);
+
       box-shadow:
-        0 0 20px rgba(255, 101, 173, 0.25),
-        0 0 45px rgba(255, 101, 173, 0.12);
+        0 0 25px rgba(255, 101, 173, 0.25),
+        0 0 60px rgba(255, 101, 173, 0.12);
+
       animation: subir 0.3s ease;
     }
 
     @keyframes subir {
       from {
-        transform: translateY(15px) scale(0.97);
+        transform: translateY(18px) scale(0.97);
       }
       to {
         transform: translateY(0) scale(1);
@@ -290,16 +383,19 @@
 
     .fechar {
       position: absolute;
-      top: 13px;
+      top: 14px;
       right: 15px;
-      width: 32px;
-      height: 32px;
-      border: none;
+      width: 34px;
+      height: 34px;
+
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 50%;
+
       color: white;
-      background: rgba(255,255,255,0.12);
-      font-size: 21px;
+      background: rgba(255,255,255,0.09);
+      font-size: 22px;
       cursor: pointer;
+
       transition: 0.2s;
     }
 
@@ -309,21 +405,23 @@
     }
 
     .modal-icone {
-      font-size: 43px;
-      color: #ffafd1;
+      font-size: 42px;
+      color: var(--rosa);
       margin-bottom: 13px;
     }
 
     .modal-conteudo h2 {
-      font-size: 22px;
-      margin-bottom: 14px;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 15px;
     }
 
     .modal-descricao {
       font-size: 13px;
       line-height: 1.8;
       color: #f9d9e8;
-      margin-bottom: 23px;
+      margin-bottom: 24px;
     }
 
     .modal-opcoes {
@@ -333,68 +431,86 @@
     }
 
     .modal-opcoes a {
-      min-height: 52px;
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 10px;
       padding: 13px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.28);
+
+      border-radius: 13px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.25);
+
       color: white;
       text-decoration: none;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
+
       transition: 0.25s ease;
     }
 
     .modal-opcoes a:hover {
-      background: rgba(239,100,164,0.3);
-      border-color: #ffafd1;
+      background: rgba(239,100,164,0.25);
+      border-color: var(--rosa);
       transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(255, 101, 173, 0.12);
     }
 
     .modal-opcoes ion-icon {
       font-size: 21px;
-      color: #ffafd1;
+      color: var(--rosa);
     }
 
     .modal-observacao {
       margin-top: 20px;
       font-size: 11px;
-      color: #f7c4dc;
+      color: #eabbd1;
       line-height: 1.7;
     }
 
-    /* CELULAR */
+    /* FOCO E ACESSIBILIDADE */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--rosa-claro);
+      outline-offset: 4px;
+    }
 
     @media (max-width: 500px) {
       #banner {
-        height: 200px;
+        height: 205px;
+      }
+
+      .apresentacao {
+        padding-top: 29px;
+      }
+
+      .apresentacao h1 {
+        font-size: 26px;
+      }
+
+      #main-menu {
+        gap: 12px;
       }
 
       .modal-conteudo {
-        padding: 30px 19px;
+        padding: 32px 19px;
       }
 
       .modal-conteudo h2 {
-        font-size: 20px;
+        font-size: 22px;
       }
     }
 
-    /* ACESSIBILIDADE */
-
     @media (prefers-reduced-motion: reduce) {
-      #container,
-      #banner,
-      #banner::before {
-        animation: none;
-      }
-
-      #main-menu a::before,
-      #main-menu button::before {
-        display: none;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -402,13 +518,28 @@
 
 <body>
 
-  <div id="container">
+  <main id="container">
 
     <!-- BANNER -->
 
     <div id="banner">
-      <img src="./assets/LEILA.jpeg" alt="Banner Leiliane">
+      <img src="./assets/LEILA.jpeg" alt="Banner de divulgação de Leiliane Teixeira">
     </div>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="apresentacao">
+      <div class="subtitulo">Makeup Artist</div>
+
+      <h1>Leiliane Teixeira</h1>
+
+      <p>
+        Realçando sua beleza em cada detalhe.<br>
+        Sua beleza, seu momento, sua melhor versão.
+      </p>
+
+      <div class="detalhe"></div>
+    </section>
 
     <!-- MENU -->
 
@@ -437,7 +568,7 @@
       </li>
 
       <li>
-        <button type="button" id="abrir-modal">
+        <button type="button" id="abrir-modal" aria-haspopup="dialog">
           <ion-icon name="home-outline"></ion-icon>
           Atendimento em domicílio
         </button>
@@ -483,9 +614,9 @@
       </a>
     </footer>
 
-  </div>
+  </main>
 
-  <!-- JANELA DE ATENDIMENTO -->
+  <!-- MODAL DE ATENDIMENTO -->
 
   <div
     class="modal"
@@ -493,6 +624,7 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="titulo-modal"
+    aria-hidden="true"
   >
 
     <div class="modal-conteudo">
@@ -501,7 +633,7 @@
         class="fechar"
         id="fechar-modal"
         type="button"
-        aria-label="Fechar"
+        aria-label="Fechar janela"
       >
         &times;
       </button>
@@ -552,23 +684,38 @@
     </div>
   </div>
 
+  <!-- JAVASCRIPT -->
+
   <script>
     const modal = document.getElementById("modal-atendimento");
     const abrir = document.getElementById("abrir-modal");
     const fechar = document.getElementById("fechar-modal");
 
+    const linksModal = modal.querySelectorAll("a");
+
     function abrirModal() {
       modal.classList.add("aberto");
+      modal.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
       fechar.focus();
     }
 
     function fecharModal() {
       modal.classList.remove("aberto");
+      modal.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = "";
+
       abrir.focus();
     }
 
     abrir.addEventListener("click", abrirModal);
+
     fechar.addEventListener("click", fecharModal);
+
+    // Fecha ao clicar fora da janela
 
     modal.addEventListener("click", function(event) {
       if (event.target === modal) {
@@ -576,9 +723,28 @@
       }
     });
 
+    // Fecha com ESC e mantém a navegação por teclado dentro da janela
+
     document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape" && modal.classList.contains("aberto")) {
+
+      if (!modal.classList.contains("aberto")) return;
+
+      if (event.key === "Escape") {
         fecharModal();
+      }
+
+      if (event.key === "Tab") {
+        const elementos = [fechar, ...linksModal];
+        const primeiro = elementos[0];
+        const ultimo = elementos[elementos.length - 1];
+
+        if (event.shiftKey && document.activeElement === primeiro) {
+          event.preventDefault();
+          ultimo.focus();
+        } else if (!event.shiftKey && document.activeElement === ultimo) {
+          event.preventDefault();
+          primeiro.focus();
+        }
       }
     });
   </script>
